@@ -7,7 +7,7 @@ public class Main {
         StudentService service = new StudentService();
 
         while (true) {
-            System.out.println("\n1.Add  2.Display  3.Search  4.dlete 5.exit");
+            System.out.println("\n1.Add  2.Display  3.Search  4.Delete  5.Update  6.Exit");
             int choice = sc.nextInt();
 
             switch (choice) {
@@ -39,20 +39,39 @@ public class Main {
                     break;
 
                 case 4:
-                    System.out.println("enter the id to  delete");
-                    int did=sc.nextInt();
-                    boolean result=service.deleteStudent(did);
-                    if(result){
-                        System.out.println("student deleted successfully");
-                        
-                    }
-                    else{
-                        System.out.println("student not found");
+                    System.out.println("Enter ID to delete:");
+                    int did = sc.nextInt();
+
+                    boolean result = service.deleteStudent(did);
+                    if (result) {
+                        System.out.println("Student deleted successfully");
+                    } else {
+                        System.out.println("Student not found");
                     }
                     break;
-                    case 5:
-                        System.exit(0);
+
+                case 5:
+                    System.out.println("Enter ID to update:");
+                    int uid = sc.nextInt();
+
+                    System.out.println("Enter new Name, Age, Dept:");
+                    String newName = sc.next();
+                    int newAge = sc.nextInt();
+                    String newDept = sc.next();
+
+                    boolean update = service.updateStudent(uid, newName, newAge, newDept);
+
+                    if (update) {
+                        System.out.println("Student updated successfully");
+                    } else {
+                        System.out.println("Student not found");
+                    }
+                    break;
+
+                case 6:
+                    System.exit(0);
             }
         }
     }
 }
+

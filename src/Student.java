@@ -29,6 +29,15 @@ public class Student {
     public String getDept() {
         return dept;
     }
+    public void setName(String name){
+        this.name=name;
+    }
+    public void setAge(int age){
+        this.age=age;
+    }
+    public void setDept(String dept){
+        this.dept=dept;
+    }
 
     @Override
     public String toString() {
