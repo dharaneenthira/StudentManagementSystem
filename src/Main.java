@@ -7,7 +7,7 @@ public class Main {
         StudentService service = new StudentService();
 
         while (true) {
-            System.out.println("\n1.Add  2.Display  3.Search  4.Exit");
+            System.out.println("\n1.Add  2.Display  3.Search  4.dlete 5.exit");
             int choice = sc.nextInt();
 
             switch (choice) {
@@ -39,7 +39,19 @@ public class Main {
                     break;
 
                 case 4:
-                    System.exit(0);
+                    System.out.println("enter the id to  delete");
+                    int did=sc.nextInt();
+                    boolean result=service.deleteStudent(did);
+                    if(result){
+                        System.out.println("student deleted successfully");
+                        
+                    }
+                    else{
+                        System.out.println("student not found");
+                    }
+                    break;
+                    case 5:
+                        System.exit(0);
             }
         }
     }
